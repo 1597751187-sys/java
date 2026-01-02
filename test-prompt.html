@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>测试AI提示词和替代文本生成功能</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .input-group {
+            margin: 10px 0;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 3px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <h1>测试AI提示词和替代文本生成功能</h1>
+    
+    <div class="test-section">
+        <h2>输入测试</h2>
+        <div class="input-group">
+            <input type="text" id="foodInput" placeholder="输入食物名称" value="一个汉堡">
+            <input type="number" id="calorieInput" placeholder="输入热量值" value="560">
+            <button id="testBtn">生成测试</button>
+        </div>
+        
+        <div class="result">
+            <h3>生成结果：</h3>
+            <p><strong>英文提示词：</strong><span id="aiPrompt"></span></p>
+            <p><strong>中文替代文本：</strong><span id="altText"></span></p>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>功能说明</h2>
+        <p>该功能为用户输入生成的艺术作品自动创建AI提示词和替代文本：</p>
+        <ul>
+            <li><strong>英文提示词：</strong>用于AI生成抽象艺术图片，包含热量值、颜色、能量描述和食物名称</li>
+            <li><strong>中文替代文本：</strong>用于图片的alt属性，提高网站可访问性</li>
+            <li>根据热量值动态调整颜色和能量强度描述</li>
+        </ul>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // 测试函数
+        document.getElementById('testBtn').addEventListener('click', function() {
+            const foodName = document.getElementById('foodInput').value;
+            const calories = parseInt(document.getElementById('calorieInput').value);
+            
+            if (foodName && !isNaN(calories)) {
+                const aiPrompt = generateAiPrompt(calories, foodName);
+                const altText = generateAltText(calories, foodName);
+                
+                document.getElementById('aiPrompt').textContent = aiPrompt;
+                document.getElementById('altText').textContent = altText;
+            } else {
+                alert('请输入有效的食物名称和热量值');
+            }
+        });
+        
+        // 页面加载时自动测试
+        window.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('testBtn').click();
+        });
+    </script>
+</body>
+</html>
